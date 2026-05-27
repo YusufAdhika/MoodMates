@@ -11,8 +11,8 @@ import 'screens/feel_cards/feel_cards_design_system_screen.dart';
 import 'screens/feel_cards/feel_cards_screen.dart';
 import 'screens/home/home_screen.dart';
 import 'screens/onboarding/onboarding_screen.dart';
-import 'screens/parent_mode/parent_dashboard_screen.dart';
-import 'screens/parent_mode/pin_entry_screen.dart';
+import 'screens/teacher_mode/pin_entry_screen.dart';
+import 'screens/teacher_mode/teacher_dashboard_screen.dart';
 import 'screens/profile/profile_select_screen.dart';
 import 'screens/progress/progress_screen.dart';
 import 'services/audio_service.dart';
@@ -105,12 +105,12 @@ GoRouter _buildRouter(ProgressProvider progressProvider) {
         builder: (_, __) => const FeelCardsDesignSystemScreen(),
       ),
       GoRoute(
-        path: '/parent-pin',
+        path: '/teacher-pin',
         builder: (_, __) => const PinEntryScreen(),
       ),
       GoRoute(
-        path: '/parent-dashboard',
-        builder: (_, __) => const ParentDashboardScreen(),
+        path: '/teacher-dashboard',
+        builder: (_, __) => const TeacherDashboardScreen(),
       ),
     ],
   );
@@ -142,9 +142,12 @@ class _MoodmatesAppState extends State<MoodmatesApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'Moodmates',
+      title: 'EduSel with Raccoo',
       debugShowCheckedModeBanner: false,
       routerConfig: _router,
+      builder: (context, child) => PortraitAppFrame(
+        child: child ?? const SizedBox.shrink(),
+      ),
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color(0xFFFF9A3C),
@@ -217,6 +220,58 @@ class _MoodmatesAppState extends State<MoodmatesApp> {
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 20,
             vertical: 16,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class PortraitAppFrame extends StatelessWidget {
+  static const double _portraitAspectRatio = 9 / 16;
+  static const double _minimumLogicalHeight = 640;
+
+  final Widget child;
+
+  const PortraitAppFrame({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final mediaQuery = MediaQuery.of(context);
+    final screenSize = mediaQuery.size;
+
+    if (screenSize.height >= screenSize.width) {
+      return child;
+    }
+
+    final viewportHeight = screenSize.height;
+    final viewportWidth = viewportHeight * _portraitAspectRatio;
+    final viewportSize = Size(viewportWidth, viewportHeight);
+    final logicalHeight = viewportHeight < _minimumLogicalHeight
+        ? _minimumLogicalHeight
+        : viewportHeight;
+    final logicalWidth = logicalHeight * _portraitAspectRatio;
+    final logicalSize = Size(logicalWidth, logicalHeight);
+
+    return ColoredBox(
+      color: const Color(0xFF1F2933),
+      child: Center(
+        child: SizedBox(
+          key: const ValueKey('portrait-app-frame-viewport'),
+          width: viewportSize.width,
+          height: viewportSize.height,
+          child: ClipRect(
+            child: FittedBox(
+              fit: BoxFit.contain,
+              child: SizedBox(
+                width: logicalSize.width,
+                height: logicalSize.height,
+                child: MediaQuery(
+                  data: mediaQuery.copyWith(size: logicalSize),
+                  child: child,
+                ),
+              ),
+            ),
           ),
         ),
       ),

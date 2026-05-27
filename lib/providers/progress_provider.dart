@@ -120,7 +120,7 @@ class ProgressProvider extends ChangeNotifier {
     final p = progress;
     final buffer = StringBuffer();
     buffer.writeln('child,game,sessions,correct,accuracy,last_played');
-    for (final gameId in GameProgress.allGameIds) {
+    for (final gameId in GameProgress.activeGameIds) {
       final sessions = p.playCounts[gameId] ?? 0;
       final correct = p.correctCounts[gameId] ?? 0;
       final accuracy =

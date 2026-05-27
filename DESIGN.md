@@ -1,8 +1,8 @@
-# Design System — Moodmates
+# Design System — EduSel with Raccoo
 
 ## Product Context
-- **What this is:** A Social-Emotional Learning (SEL) mobile game that teaches children to recognize and name emotions through three interactive mini-games.
-- **Who it's for:** Indonesian kindergarteners ages 4–6 (primary), with parents and teachers as secondary users of the dashboard.
+- **What this is:** A Social-Emotional Learning (SEL) mobile game, publicly branded as EduSel with Raccoo, that teaches children to recognize and name emotions through three interactive mini-games.
+- **Who it's for:** Indonesian kindergarteners ages 4–6 (primary), with teachers as secondary users of the dashboard.
 - **Space/industry:** Children's edugames, SEL, early childhood education.
 - **Project type:** Flutter mobile app — portrait orientation, single-device use.
 
@@ -11,16 +11,16 @@
 ## Aesthetic Direction
 - **Direction:** Playful-Warm
 - **Decoration level:** Intentional — colored offset shadows make buttons feel tactile and pressable. No gradients, no decorative blobs.
-- **Mood:** A child's first touchscreen game should feel like pressing big soft buttons, not tapping a form. Bold, physically inviting, warm. The parent dashboard is the same color family but calmer — same house, different room.
+- **Mood:** A child's first touchscreen game should feel like pressing big soft buttons, not tapping a form. Bold, physically inviting, warm. The teacher dashboard is the same color family but calmer — same house, different room.
 
 ---
 
 ## Typography
 
 - **Display / Game titles:** Baloo 2 (weight 700–800) — rounded letterforms, excellent multilingual support, designed to feel approachable. Used for screen titles, game card labels, greeting text, celebration messages.
-- **Body / Parent UI:** DM Sans (weight 400–600) — clean, warm, informative. Used for descriptions, dashboard text, instructions, dialogs.
+- **Body / Teacher UI:** DM Sans (weight 400–600) — clean, warm, informative. Used for descriptions, dashboard text, instructions, dialogs.
 - **UI labels / Subtitles:** DM Sans 500 — same as body, slightly smaller.
-- **Numbers / Stats:** DM Sans tabular-nums — for accuracy percentages, session counts, star counts in the parent dashboard.
+- **Numbers / Stats:** DM Sans tabular-nums — for accuracy percentages, session counts, star counts in the teacher dashboard.
 - **Loading:** Google Fonts CDN for preview/web. For Flutter: add `baloo_2` and `dm_sans` packages (or bundle .ttf files in `assets/fonts/`).
 
 ### Scale
@@ -42,8 +42,8 @@
 
 | Token | Hex | Usage |
 |-------|-----|-------|
-| brand-orange | `#FF9A3C` | Primary brand, home screen header, parent appbar |
-| background | `#FFF8E7` | App background, home screen, parent screens |
+| brand-orange | `#FF9A3C` | Primary brand, home screen header, teacher appbar |
+| background | `#FFF8E7` | App background, home screen, teacher screens |
 | text | `#3D2B1A` | All primary text |
 | text-muted | `#8D6E63` | Secondary text, labels, hints |
 | accent-gold | `#FFD54F` | Stars, celebrations, correct-answer highlights |
@@ -84,13 +84,13 @@ Reduce surface brightness: background `#261A10`, cards `#2E1F13`. Keep zone colo
 | 2xl | 48px | Hero breathing room |
 
 ### Touch targets
-**Minimum 64dp** for all interactive elements in child-facing screens. Material Design minimum (48dp) is too small for ages 4–6. Parent screens may use 48dp minimums.
+**Minimum 64dp** for all interactive elements in child-facing screens. Material Design minimum (48dp) is too small for ages 4–6. Teacher screens may use 48dp minimums.
 
 ---
 
 ## Layout
 
-- **Approach:** Grid-disciplined for game screens (predictable, no surprises for young children), editorial for parent dashboard (scannable, data-forward).
+- **Approach:** Grid-disciplined for game screens (predictable, no surprises for young children), editorial for teacher dashboard (scannable, data-forward).
 - **Grid:** 1-column for game screens, 2-column for choice grids (2×2 emotion cards).
 - **Max content width:** Full-bleed on mobile (320–430px). No desktop layout required.
 - **Border radius scale:**
@@ -133,7 +133,7 @@ BoxShadow(
 ```
 
 ### 2. Full Zone Color Shifts
-Entering a game changes the screen's entire color identity: appbar background, page background tint, card shadows, all accents shift to that game's zone color. The home screen uses brand orange. The parent dashboard breaks the pattern with white/neutral treatment (signals "adult mode").
+Entering a game changes the screen's entire color identity: appbar background, page background tint, card shadows, all accents shift to that game's zone color. The home screen uses brand orange. The teacher dashboard breaks the pattern with white/neutral treatment (signals "adult mode").
 
 ---
 
@@ -142,7 +142,7 @@ Entering a game changes the screen's entire color identity: appbar background, p
 | Date | Decision | Rationale |
 |------|----------|-----------|
 | 2026-04-16 | Baloo 2 as display font | Rounded letterforms, excellent Indonesian/multilingual support, designed for approachability — right for ages 4–6 |
-| 2026-04-16 | DM Sans as body font | Clean, warm, avoids the overused Inter/Roboto trap, good at small sizes for parent UI |
+| 2026-04-16 | DM Sans as body font | Clean, warm, avoids the overused Inter/Roboto trap, good at small sizes for teacher UI |
 | 2026-04-16 | Colored offset shadows (not blurred) | Tactile feel, physically inviting for young children. Blurred shadows feel digital; hard offsets feel like objects |
 | 2026-04-16 | Full zone color shifts per game | Spatial color memory for pre-readers — they learn the game by its color before they read the name |
 | 2026-04-16 | 64dp minimum touch targets | Material 48dp is insufficient for ages 4–6. 64dp validated in children's UX research |

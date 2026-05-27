@@ -125,7 +125,7 @@ Fitur wajib:
 - Animasi benar/salah
 - Karakter bereaksi
 
-## 7. Parent/Teacher Dashboard
+## 7. Dashboard Guru
 - Laporan perkembangan anak
 - Insight keterampilan sosial
 

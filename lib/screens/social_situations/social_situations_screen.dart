@@ -13,7 +13,6 @@ import '../../services/storage_service.dart';
 
 // ─── Zone Design Tokens ───────────────────────────────────────────────────────
 
-const _zoneBg = Color(0xFFF0F9F0);
 const _zoneColor = Color(0xFF4CAF6E);
 const _zoneBlackColor = Color(0x00000000);
 const _zoneShadow = Color(0xFF1A5E36);
@@ -139,8 +138,7 @@ const List<ThinkScenario> thinkScenarios = [
     level: 1,
     theme: 'Berbagi & Giliran',
     situationLabel: 'Pinjam Mainan',
-    situationNarration:
-        'Kamu sedang bermain dengan mainan kesayanganmu. Teman di sebelahmu ingin meminjamnya sebentar.',
+    situationNarration: 'Teman ingin meminjam mainanmu. Bagaimana sikapmu?',
     question: 'Mainan kamu dipinjam teman',
     emoji: '🧸',
     imagePath: 'assets/images/scenarios/question(1).png',
@@ -168,7 +166,7 @@ const List<ThinkScenario> thinkScenarios = [
     theme: 'Berbagi & Giliran',
     situationLabel: 'Krayon Biru',
     situationNarration:
-        'Kamu dan teman ingin menggunakan krayon biru yang sama untuk mewarnai gambar.',
+        'Kamu hanya punya 1 warna biru, dan temanmu ingin meminjamnya, Bagaimana caranya?',
     question: 'Kamu dan teman berebut krayon biru',
     emoji: '🖍️',
     imagePath: 'assets/images/scenarios/question(2).png',
@@ -195,8 +193,7 @@ const List<ThinkScenario> thinkScenarios = [
     level: 1,
     theme: 'Berbagi & Giliran',
     situationLabel: 'Ayunan di Taman',
-    situationNarration:
-        'Saat bermain ayunan di taman, ada teman yang sudah menunggu lama ingin giliran naik.',
+    situationNarration: 'Jika kamu bermain dengan teman. Kamu harus bagaimana?',
     question: 'Kamu main ayunan, teman menunggu',
     emoji: '🎠',
     imagePath: 'assets/images/scenarios/question(3).png',
@@ -224,7 +221,7 @@ const List<ThinkScenario> thinkScenarios = [
     theme: 'Berbagi & Giliran',
     situationLabel: 'Kue Tersisa',
     situationNarration:
-        'Ada sepotong kue tersisa di piring. Kamu ingin memakannya, tapi adikmu juga melihatnya.',
+        'Kamu hanya punya satu kue. Bagaimana kamu dengan kue itu?',
     question: 'Sisa kue tinggal satu',
     emoji: '🍰',
     imagePath: 'assets/images/scenarios/question(4).png',
@@ -252,7 +249,7 @@ const List<ThinkScenario> thinkScenarios = [
     theme: 'Berbagi & Giliran',
     situationLabel: 'Buku Bergambar',
     situationNarration:
-        'Kamu sedang membaca buku bergambar favoritmu. Temanmu datang dan ingin membaca bersama.',
+        'Kamu sedang membaca buku, lalu teman datang. Kamu mau melakukan apa?',
     question: 'Kamu membaca buku, teman datang',
     emoji: '📖',
     imagePath: 'assets/images/scenarios/question(5).png',
@@ -281,8 +278,7 @@ const List<ThinkScenario> thinkScenarios = [
     level: 1,
     theme: 'Empati & Kepedulian',
     situationLabel: 'Teman Terjatuh',
-    situationNarration:
-        'Temanmu terjatuh di halaman sekolah dan lututnya terluka. Ia menangis kesakitan.',
+    situationNarration: 'Temanmu jatuh. Kamu menolongnya dengan cara apa?',
     question: 'Temanmu jatuh',
     emoji: '🤕',
     imagePath: 'assets/images/scenarios/question(6).png',
@@ -309,8 +305,7 @@ const List<ThinkScenario> thinkScenarios = [
     level: 1,
     theme: 'Empati & Kepedulian',
     situationLabel: 'Teman Sedih Sendiri',
-    situationNarration:
-        'Temanmu terlihat sedih sendirian di pojok kelas karena tidak diajak bermain.',
+    situationNarration: 'Temanmu sendirian. Apa yang kamu lakukan?',
     question: 'Temanmu sendirian',
     emoji: '😢',
     imagePath: 'assets/images/scenarios/question(7).png',
@@ -338,7 +333,7 @@ const List<ThinkScenario> thinkScenarios = [
     theme: 'Empati & Kepedulian',
     situationLabel: 'Gambar Teman Jatuh',
     situationNarration:
-        'Kamu tidak sengaja menabrak dan menjatuhkan gambar teman hingga kotor.',
+        'Kamu tidak sengaja menjatuhkan gambar teman. Kamu harus bagaimana?',
     question: 'Kamu menjatuhkan gambar teman',
     emoji: '🎨',
     imagePath: 'assets/images/scenarios/question(8).png',
@@ -365,7 +360,8 @@ const List<ThinkScenario> thinkScenarios = [
     level: 1,
     theme: 'Empati & Kepedulian',
     situationLabel: 'Adik Menangis',
-    situationNarration: 'Adikmu menangis karena mainan kesayangannya rusak.',
+    situationNarration:
+        'Adikmu sedang sedih. Apa yang kamu lakukan supaya dia senang?',
     question: 'Adikmu sedang sedih',
     emoji: '😭',
     imagePath: 'assets/images/scenarios/question(9).png',
@@ -393,7 +389,7 @@ const List<ThinkScenario> thinkScenarios = [
     theme: 'Empati & Kepedulian',
     situationLabel: 'Teman Baru Bingung',
     situationNarration:
-        'Temanmu baru pindah sekolah dan terlihat bingung tidak tahu harus ke mana.',
+        'Ada teman baru yang bingung. Kamu membantu dengan cara apa?',
     question: 'Teman baru terlihat bingung',
     emoji: '🏫',
     imagePath: 'assets/images/scenarios/question(10).png',
@@ -423,7 +419,7 @@ const List<ThinkScenario> thinkScenarios = [
     theme: 'Regulasi Emosi',
     situationLabel: 'Kalah Balapan',
     situationNarration:
-        'Kamu kalah dalam permainan balap mobil dan merasa sangat kesal.',
+        'JIka kamu kalah dalam lomba. Kamu berkata bagaimana kepada teman?',
     question: 'Kamu kalah lomba mainan',
     emoji: '🏎️',
     imagePath: 'assets/images/scenarios/question(11).png',
@@ -451,7 +447,7 @@ const List<ThinkScenario> thinkScenarios = [
     theme: 'Regulasi Emosi',
     situationLabel: 'Menunggu Mainan Robot',
     situationNarration:
-        'Kamu ingin bermain dengan mainan robot, tapi kakakmu bilang kamu harus menunggu sebentar.',
+        'Giliranmu bermainmu belum tiba. Kamu menunggu dengan cara apa?',
     question: 'Kamu diminta menunggu giliran',
     emoji: '🤖',
     imagePath: 'assets/images/scenarios/question(12).png',
@@ -478,8 +474,7 @@ const List<ThinkScenario> thinkScenarios = [
     level: 2,
     theme: 'Regulasi Emosi',
     situationLabel: 'Gambar Rusak Kena Air',
-    situationNarration:
-        'Teman tidak sengaja menumpahkan air ke gambar yang sudah kamu buat dengan susah payah.',
+    situationNarration: 'Gambarmu kena air. Lalu apa yang harus kamu lakukan?',
     question: 'Gambarmu rusak kena air',
     emoji: '💦',
     imagePath: 'assets/images/scenarios/question(13).png',
@@ -507,7 +502,7 @@ const List<ThinkScenario> thinkScenarios = [
     theme: 'Regulasi Emosi',
     situationLabel: 'Tidak Bisa Beli Es Krim',
     situationNarration:
-        'Kamu sangat ingin membeli es krim, tapi ibu bilang hari ini tidak bisa.',
+        'Jika kamu tidak boleh membeli es krim oleh mama. Apa yang kamu katakan?',
     question: 'Kamu tidak boleh beli es krim',
     emoji: '🍦',
     imagePath: 'assets/images/scenarios/question(14).png',
@@ -517,7 +512,7 @@ const List<ThinkScenario> thinkScenarios = [
       cardColor: Color(0xFFC8E6C9),
       isCorrect: true,
       feedback:
-          'Keren! Menerima keputusan orang tua dengan lapang dada adalah tanda kamu sudah besar! ⭐',
+          'Keren! Menerima keputusan guru dengan lapang dada adalah tanda kamu sudah besar! ⭐',
     ),
     choiceB: ThinkChoice(
       label: 'Ngambek dan tidak mau bicara',
@@ -535,7 +530,7 @@ const List<ThinkScenario> thinkScenarios = [
     theme: 'Regulasi Emosi',
     situationLabel: 'Bangunan Balok Roboh',
     situationNarration:
-        'Saat bermain balok, bangunan yang kamu buat tiba-tiba roboh sendiri.',
+        'Balok yang kamu susun jatuh dan roboh. Apa yang harus kamu lakukan?',
     question: 'Balok yang kamu susun roboh',
     emoji: '🧱',
     imagePath: 'assets/images/scenarios/question(15).png',
@@ -565,7 +560,7 @@ const List<ThinkScenario> thinkScenarios = [
     theme: 'Komunikasi Asertif',
     situationLabel: 'Pinjam Pensil Warna',
     situationNarration:
-        'Kamu ingin meminjam pensil warna milik temanmu untuk menyelesaikan gambarmu.',
+        'Kamu ingin meminjam pensil teman. Kamu harus berkata bagaimana?',
     question: 'Kamu ingin pinjam pensil teman',
     emoji: '✏️',
     imagePath: 'assets/images/scenarios/question(16).png',
@@ -593,7 +588,7 @@ const List<ThinkScenario> thinkScenarios = [
     theme: 'Komunikasi Asertif',
     situationLabel: 'Tidak Mau Main di Luar',
     situationNarration:
-        'Temanmu mengajak bermain di luar, tapi kamu sedang tidak mau bermain di sana.',
+        'Teman mengajak bermain, tapi kamu tidak mau. Bagaimana kamu memenjawabnya?',
     question: 'Teman mengajak main, tapi kamu tidak mau',
     emoji: '🌳',
     imagePath: 'assets/images/scenarios/question(17).png',
@@ -621,7 +616,7 @@ const List<ThinkScenario> thinkScenarios = [
     theme: 'Komunikasi Asertif',
     situationLabel: 'Tidak Mengerti Origami',
     situationNarration:
-        'Kamu tidak mengerti cara melipat origami yang diajarkan bu guru.',
+        'Kamu belum bisa melipat origami. Apa yang kamu lakukan?',
     question: 'Kamu tidak bisa membuat origami',
     emoji: '📝',
     imagePath: 'assets/images/scenarios/question(18).png',
@@ -649,7 +644,7 @@ const List<ThinkScenario> thinkScenarios = [
     theme: 'Komunikasi Asertif',
     situationLabel: 'Barang Terus Disentuh',
     situationNarration:
-        'Seorang teman terus-terusan menyentuh barang-barangmu meski kamu sudah terlihat tidak nyaman.',
+        'Teman memegang barangmu tanpa izin. Kamu berkata bagaimana?',
     question: 'Teman memegang barangmu',
     emoji: '😤',
     imagePath: 'assets/images/scenarios/question(19).png',
@@ -677,7 +672,7 @@ const List<ThinkScenario> thinkScenarios = [
     theme: 'Komunikasi Asertif',
     situationLabel: 'Bantu Ibu Belanja',
     situationNarration:
-        'Kamu ingin membantu ibu membawakan belanjaan yang berat.',
+        'Ibu sedang sibuk menyapu dan kamu ingin membantu. Kamu akan berkata bagaimana?',
     question: 'Kamu ingin membantu ibu',
     emoji: '🛍️',
     imagePath: 'assets/images/scenarios/question(20).png',
@@ -707,7 +702,7 @@ const List<ThinkScenario> thinkScenarios = [
     theme: 'Kontrol Diri',
     situationLabel: 'Rapikan Mainan',
     situationNarration:
-        'Bu guru meminta semua anak merapikan mainan sebelum waktu makan siang tiba.',
+        'Kamu sedang bermain dan waktunya habis. Apa yang kamu lakukan?',
     question: 'Kamu diminta merapikan mainan',
     emoji: '🧹',
     imagePath: 'assets/images/scenarios/question(21).png',
@@ -735,7 +730,7 @@ const List<ThinkScenario> thinkScenarios = [
     theme: 'Kontrol Diri',
     situationLabel: 'Antre Cuci Tangan',
     situationNarration:
-        'Saat antre mencuci tangan, kamu melihat ada celah di barisan untuk menyalip.',
+        'Jika kamu sedang antri cuci tangan. Kamu menunggu dengan cara apa?',
     question: 'Kamu sedang antre cuci tangan',
     emoji: '🚰',
     imagePath: 'assets/images/scenarios/question(22).png',
@@ -763,7 +758,7 @@ const List<ThinkScenario> thinkScenarios = [
     theme: 'Kontrol Diri',
     situationLabel: 'Guru Sedang Menjelaskan',
     situationNarration:
-        'Bu guru sedang menjelaskan sesuatu di depan kelas. Temanmu mengajakmu berbicara.',
+        'Bu guru sedang menjelaskan di depan kelas. Apa yang harus kamu lakukan?',
     question: 'Guru sedang menjelaskan',
     emoji: '🗣️',
     imagePath: 'assets/images/scenarios/question(23).png',
@@ -791,7 +786,7 @@ const List<ThinkScenario> thinkScenarios = [
     theme: 'Kontrol Diri',
     situationLabel: 'Buang Sampah',
     situationNarration:
-        'Selesai makan, kamu diminta membuang bungkus makananmu ke tempat sampah.',
+        'Kamu sudah selesai makan jajanan. Setelah itu apa yang kamu lakukan dengan jajanan itu?',
     question: 'Kamu selesai makan',
     emoji: '🗑️',
     imagePath: 'assets/images/scenarios/question(24).png',
@@ -819,7 +814,7 @@ const List<ThinkScenario> thinkScenarios = [
     theme: 'Kontrol Diri',
     situationLabel: 'Tidak Boleh Berlari',
     situationNarration:
-        'Saat bermain di dalam kelas, ada aturan tidak boleh berlari.',
+        'Jika kamu bermain di dalam kelas. Bagaimana kamu bermainnya?',
     question: 'Kamu bermain di dalam kelas',
     emoji: '🚶',
     imagePath: 'assets/images/scenarios/question(25).png',
@@ -849,7 +844,7 @@ const List<ThinkScenario> thinkScenarios = [
     theme: 'Resolusi Konflik',
     situationLabel: 'Berebut Boneka',
     situationNarration:
-        'Kamu dan teman menginginkan boneka yang sama untuk dimainkan. Hanya ada satu.',
+        'Kamu dan teman berebut boneka. Bagaimana caranya agar semua dapat bermain boneka?',
     question: 'Kamu dan teman berebut boneka',
     emoji: '🪆',
     imagePath: 'assets/images/scenarios/question(26).png',
@@ -877,7 +872,7 @@ const List<ThinkScenario> thinkScenarios = [
     theme: 'Resolusi Konflik',
     situationLabel: 'Cat Tumpah ke Baju',
     situationNarration:
-        'Temanmu tidak sengaja menumpahkan cat ke bajumu saat kalian melukis bersama.',
+        'Jika, Bajumu tidak sengaja terkena cat dan teman mu meminta maaf, Kamu berkata bagaimana?',
     question: 'Bajumu terkena cat teman',
     emoji: '🖌️',
     imagePath: 'assets/images/scenarios/question(27).png',
@@ -905,7 +900,7 @@ const List<ThinkScenario> thinkScenarios = [
     theme: 'Resolusi Konflik',
     situationLabel: 'Berebut Jadi Pemimpin',
     situationNarration:
-        'Kamu dan teman berselisih tentang siapa yang akan menjadi pemimpin dalam permainan.',
+        'Kamu dan teman ingin jadi pemimpin. Bagaimana kamu menentukan giliran?',
     question: 'Kamu dan teman berebut jadi pemimpin',
     emoji: '👑',
     imagePath: 'assets/images/scenarios/question(28).png',
@@ -933,7 +928,7 @@ const List<ThinkScenario> thinkScenarios = [
     theme: 'Resolusi Konflik',
     situationLabel: 'Kata-Kata Menyakitkan',
     situationNarration:
-        'Temanmu berkata kata-kata yang membuatmu tersinggung dan sedih.',
+        'Teman berkata tidak baik padamu. Kamu harus bagaimana dengan temanmu?',
     question: 'Kamu disakiti kata teman',
     emoji: '😔',
     imagePath: 'assets/images/scenarios/question(29).png',
@@ -961,7 +956,7 @@ const List<ThinkScenario> thinkScenarios = [
     theme: 'Resolusi Konflik',
     situationLabel: 'Dituduh Mengambil',
     situationNarration:
-        'Teman menuduh kamu mengambil penghapusnya, padahal kamu tidak melakukannya.',
+        'Kamu dituduh mengambil barang. Bagaimana kamu menjelaskannya?',
     question: 'Kamu dituduh mengambil barang',
     emoji: '🔍',
     imagePath: 'assets/images/scenarios/question(30).png',
@@ -1021,13 +1016,23 @@ class _SocialSituationsScreenState extends State<SocialSituationsScreen>
   bool get _isLastQuestionInLevel =>
       _questionInLevel >= _questionsThisLevel - 1;
   int get _totalQuestionsInRun => _questionsPerLevel * _totalLevels;
+  bool get _hasCheckpointProgress =>
+      _currentLevel > 1 ||
+      _questionInLevel > 0 ||
+      _levelCorrect > 0 ||
+      _totalCorrect > 0 ||
+      _phase == _Phase.levelResult;
 
   String get _backgroundImagePath {
     if (_phase == _Phase.levelResult) {
       final passed = _levelCorrect >= _passScoreThisLevel;
       final isPerfect = _levelCorrect == _questionsThisLevel;
-      if (isPerfect) return 'assets/images/background/bg_racoo_think_success.png';
-      if (passed) return 'assets/images/background/bg_racoo_think_mild_success.png';
+      if (isPerfect) {
+        return 'assets/images/background/bg_racoo_think_success.png';
+      }
+      if (passed) {
+        return 'assets/images/background/bg_racoo_think_mild_success.png';
+      }
       return 'assets/images/background/bg_racoo_think_good_job.png';
     }
     if (_phase == _Phase.done) {
@@ -1052,7 +1057,6 @@ class _SocialSituationsScreenState extends State<SocialSituationsScreen>
   late Animation<Offset> _choiceBSlide;
   late Animation<double> _raccooFloat;
   late Animation<double> _shakeAnimation;
-  late Animation<double> _celebrationScale;
 
   // ── Services ──────────────────────────────────────────────────────────────
   late AudioService _audio;
@@ -1106,10 +1110,6 @@ class _SocialSituationsScreenState extends State<SocialSituationsScreen>
 
     _celebrationController = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 650));
-    _celebrationScale = Tween<double>(begin: 0, end: 1).animate(CurvedAnimation(
-        parent: _celebrationController,
-        curve: const Cubic(0.34, 1.56, 0.64, 1)));
-
     // Inisialisasi urutan awal (Level Intro belum menampilkan soal, tapi perlu non-empty)
     _orderedChoices = [
       _levelScenarios[1]![0].choiceA,
@@ -1144,7 +1144,7 @@ class _SocialSituationsScreenState extends State<SocialSituationsScreen>
             style: GoogleFonts.baloo2(
                 fontSize: 20, fontWeight: FontWeight.w700, color: _textDark)),
         content: Text(
-          'Kamu sudah bermain sampai Level ${saved['currentLevel']} soal ${(saved['questionInLevel'] as int) + 1}. Lanjutkan dari sini?',
+          'Kamu sudah sampai Level ${saved['currentLevel']}. Lanjutkan dari level ini?',
           style: GoogleFonts.dmSans(fontSize: 14, color: _textMuted),
         ),
         actions: [
@@ -1190,27 +1190,43 @@ class _SocialSituationsScreenState extends State<SocialSituationsScreen>
               ))
           .toList();
     }
+    final savedQuestionInLevel = saved['questionInLevel'] as int? ?? 0;
+    final savedLevelCorrect = saved['levelCorrect'] as int? ?? 0;
+    final savedTotalCorrect = saved['totalCorrect'] as int? ?? 0;
+    final checkpointTotalCorrect = savedQuestionInLevel > 0
+        ? math.max(0, savedTotalCorrect - savedLevelCorrect)
+        : savedTotalCorrect;
+
     setState(() {
       _levelScenarios = restored;
       _currentLevel = saved['currentLevel'] as int;
-      _questionInLevel = saved['questionInLevel'] as int;
-      _levelCorrect = saved['levelCorrect'] as int;
-      _totalCorrect = saved['totalCorrect'] as int;
+      _questionInLevel = 0;
+      _levelCorrect = 0;
+      _totalCorrect = checkpointTotalCorrect;
       _phase = _Phase.levelIntro;
+      _orderedChoices = [
+        restored[_currentLevel]![0].choiceA,
+        restored[_currentLevel]![0].choiceB,
+      ];
     });
   }
 
-  Future<void> _saveResumeState() async {
+  Future<void> _saveResumeState({
+    int? currentLevel,
+    int? totalCorrect,
+  }) async {
     if (!mounted) return;
     final storage = context.read<StorageService>();
     final profileId = storage.activeProfileId;
     if (profileId == null) return;
 
-    // Tidak simpan jika di phase levelIntro level 1 soal 0 (baru mulai)
-    final isAtStart = _currentLevel == 1 &&
-        _questionInLevel == 0 &&
-        _levelCorrect == 0 &&
-        _totalCorrect == 0;
+    final checkpointLevel = currentLevel ?? _currentLevel;
+    final checkpointTotalCorrect = totalCorrect ?? _totalCorrect;
+
+    // Tidak simpan jika benar-benar baru mulai.
+    final isAtStart = checkpointLevel == 1 &&
+        checkpointTotalCorrect == 0 &&
+        !_hasCheckpointProgress;
     if (isAtStart) return;
 
     final scenarioIds = <String, List<String>>{};
@@ -1219,12 +1235,34 @@ class _SocialSituationsScreenState extends State<SocialSituationsScreen>
     }
 
     await storage.saveSocialSituationsResume(profileId, {
-      'currentLevel': _currentLevel,
-      'questionInLevel': _questionInLevel,
-      'levelCorrect': _levelCorrect,
-      'totalCorrect': _totalCorrect,
+      'currentLevel': checkpointLevel,
+      'questionInLevel': 0,
+      'levelCorrect': 0,
+      'totalCorrect': checkpointTotalCorrect,
       'scenarioIds': scenarioIds,
     });
+  }
+
+  Future<void> _saveLevelCheckpointAfterResult() async {
+    final passed = _levelCorrect >= _passScoreThisLevel;
+
+    if (passed && _currentLevel >= _totalLevels) {
+      await _clearResumeState();
+      return;
+    }
+
+    await _saveResumeState(
+      currentLevel: passed ? _currentLevel + 1 : _currentLevel,
+      totalCorrect:
+          passed ? _totalCorrect : math.max(0, _totalCorrect - _levelCorrect),
+    );
+  }
+
+  Future<void> _saveCurrentLevelCheckpoint() async {
+    await _saveResumeState(
+      currentLevel: _currentLevel,
+      totalCorrect: math.max(0, _totalCorrect - _levelCorrect),
+    );
   }
 
   Future<void> _clearResumeState() async {
@@ -1354,7 +1392,7 @@ class _SocialSituationsScreenState extends State<SocialSituationsScreen>
     );
   }
 
-  void _onNext() {
+  Future<void> _onNext() async {
     if (!_isLastQuestionInLevel) {
       _audio.play(AudioAsset.normalClick);
       setState(() => _questionInLevel++);
@@ -1363,10 +1401,11 @@ class _SocialSituationsScreenState extends State<SocialSituationsScreen>
       _audio.play(AudioAsset.yeay);
       _celebrationController.forward(from: 0);
       setState(() => _phase = _Phase.levelResult);
+      await _saveLevelCheckpointAfterResult();
     }
   }
 
-  void _proceedToNextLevel() {
+  Future<void> _proceedToNextLevel() async {
     _audio.play(AudioAsset.normalClick);
     if (_currentLevel < _totalLevels) {
       setState(() {
@@ -1376,8 +1415,9 @@ class _SocialSituationsScreenState extends State<SocialSituationsScreen>
         _phase = _Phase.levelIntro;
       });
       _celebrationController.reset();
+      await _saveResumeState();
     } else {
-      _clearResumeState();
+      await _clearResumeState();
       _celebrationController.forward(from: 0);
       setState(() => _phase = _Phase.done);
     }
@@ -1399,7 +1439,8 @@ class _SocialSituationsScreenState extends State<SocialSituationsScreen>
   // ── Exit dialog ───────────────────────────────────────────────────────────
 
   Future<bool> _confirmExit() async {
-    final isMidGame = _phase == _Phase.choosing || _phase == _Phase.revealed;
+    final shouldSaveCheckpoint =
+        _phase != _Phase.done && _hasCheckpointProgress;
     final result = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -1408,8 +1449,8 @@ class _SocialSituationsScreenState extends State<SocialSituationsScreen>
             style: GoogleFonts.baloo2(
                 fontSize: 20, fontWeight: FontWeight.w700, color: _textDark)),
         content: Text(
-          isMidGame
-              ? 'Permainanmu akan disimpan. Kamu bisa lanjutkan nanti!'
+          shouldSaveCheckpoint
+              ? 'Permainanmu akan disimpan per level. Kamu bisa lanjutkan nanti!'
               : 'Progresmu hari ini akan tersimpan!',
           style: GoogleFonts.dmSans(fontSize: 14, color: _textMuted),
         ),
@@ -1434,8 +1475,8 @@ class _SocialSituationsScreenState extends State<SocialSituationsScreen>
         ],
       ),
     );
-    if (result == true && isMidGame) {
-      await _saveResumeState();
+    if (result == true && shouldSaveCheckpoint) {
+      await _saveCurrentLevelCheckpoint();
     }
     return result ?? false;
   }
@@ -1549,9 +1590,11 @@ class _SocialSituationsScreenState extends State<SocialSituationsScreen>
                           color: Colors.white, size: tablet ? 26.0 : 22.0)
                       : Text('$level',
                           style: GoogleFonts.baloo2(
-                            fontSize: isActive ? nodeFontActive : nodeFontInactive,
+                            fontSize:
+                                isActive ? nodeFontActive : nodeFontInactive,
                             fontWeight: FontWeight.w800,
-                            color: isActive || isDone ? Colors.white : _zoneColor,
+                            color:
+                                isActive || isDone ? Colors.white : _zoneColor,
                           )),
                 ),
               );
@@ -1671,15 +1714,16 @@ class _SocialSituationsScreenState extends State<SocialSituationsScreen>
                   child: _SituationCard(scenario: card),
                 ),
 
-                const SizedBox(height: 12),
+                // const SizedBox(height: 12),
 
                 // Raccoo question
-                _QuestionBubble(question: card.question, theme: card.theme),
+                // _QuestionBubble(question: card.question, theme: card.theme),
 
                 const SizedBox(height: 12),
 
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
                     color: Colors.black.withValues(alpha: 0.7),
                     borderRadius: BorderRadius.circular(4),
@@ -1970,8 +2014,8 @@ class _SocialSituationsScreenState extends State<SocialSituationsScreen>
                             children: [
                               Icon(Icons.star_rounded,
                                   size: 62,
-                                  color: const Color(0xFFB8860B).withValues(
-                                      alpha: earned ? 1.0 : 0.22)),
+                                  color: const Color(0xFFB8860B)
+                                      .withValues(alpha: earned ? 1.0 : 0.22)),
                               Icon(Icons.star_rounded,
                                   size: 56,
                                   color: earned
@@ -1984,7 +2028,6 @@ class _SocialSituationsScreenState extends State<SocialSituationsScreen>
                     );
                   }),
                 ),
-
               ],
             ),
           ),
@@ -2057,9 +2100,7 @@ class _SocialSituationsScreenState extends State<SocialSituationsScreen>
                         fontWeight: FontWeight.w800,
                         color: _textDark,
                         height: 1.1)),
-
                 const SizedBox(height: 8),
-
                 Text(
                     'Kamu sudah menyelesaikan\nsemua $_totalLevels level Raccoo Think!',
                     textAlign: TextAlign.center,
@@ -2123,8 +2164,8 @@ class _SocialSituationsScreenState extends State<SocialSituationsScreen>
                       children: [
                         Icon(Icons.star_rounded,
                             size: 62,
-                            color: const Color(0xFFB8860B).withValues(
-                                alpha: i < stars ? 1.0 : 0.22)),
+                            color: const Color(0xFFB8860B)
+                                .withValues(alpha: i < stars ? 1.0 : 0.22)),
                         Icon(Icons.star_rounded,
                             size: 56,
                             color: i < stars
@@ -2276,71 +2317,6 @@ class _SituationCard extends StatelessWidget {
           //     ],
           //   ),
           // ),
-        ],
-      ),
-    );
-  }
-}
-
-class _QuestionBubble extends StatelessWidget {
-  final String question;
-  final String theme;
-
-  const _QuestionBubble({
-    required this.question,
-    required this.theme,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final style = _styleOf(theme);
-    final tablet = _isTablet(context);
-    final avatarSize = tablet ? 48.0 : 36.0;
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(tablet ? 18.0 : 14.0),
-      decoration: BoxDecoration(
-        color: style.bg.withValues(alpha: 0.95),
-        borderRadius: BorderRadius.circular(18),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ClipOval(
-            child: Image.asset(
-              'assets/images/characters/racoo_avatar_brown.png',
-              width: avatarSize,
-              height: avatarSize,
-              fit: BoxFit.cover,
-            ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Pertanyaan',
-                  style: GoogleFonts.dmSans(
-                    fontSize: tablet ? 13.0 : 11.0,
-                    fontWeight: FontWeight.w700,
-                    color: style.accent,
-                    letterSpacing: 0.2,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  question,
-                  style: GoogleFonts.baloo2(
-                    fontSize: tablet ? 24.0 : 20.0,
-                    fontWeight: FontWeight.w800,
-                    color: _textDark,
-                    height: 1.15,
-                  ),
-                ),
-              ],
-            ),
-          ),
         ],
       ),
     );
@@ -2863,7 +2839,6 @@ class _ThinkButton extends StatelessWidget {
   }
 }
 
-
 class _Button extends StatelessWidget {
   final String img;
   final VoidCallback onTap;
@@ -2911,4 +2886,3 @@ class _Button extends StatelessWidget {
     );
   }
 }
-

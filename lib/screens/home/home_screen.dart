@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import '../../main.dart';
 import '../../providers/progress_provider.dart';
 import '../../services/audio_service.dart';
 
@@ -160,7 +159,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           height: 1.0,
                           shadows: [
                             Shadow(
-                              color: Colors.black.withOpacity(0.5),
+                              color: Colors.black.withValues(alpha: 0.5),
                               blurRadius: 4,
                               offset: const Offset(1, 2),
                             ),
@@ -266,7 +265,7 @@ class _MenuCard extends StatelessWidget {
               height: 1.0,
               shadows: [
                 Shadow(
-                  color: Colors.black.withOpacity(0.5),
+                  color: Colors.black.withValues(alpha: 0.5),
                   blurRadius: 4,
                   offset: const Offset(1, 2),
                 ),
@@ -325,7 +324,7 @@ class BottomButtons extends StatelessWidget {
           TextButton.icon(
             onPressed: () {
               audio.play(AudioAsset.normalClick);
-              context.push('/parent-pin');
+              context.push('/teacher-pin');
             },
             icon: Icon(
               Icons.lock_outline,
@@ -333,7 +332,7 @@ class BottomButtons extends StatelessWidget {
               color: const Color(0xFF5D3A1A),
             ),
             label: Text(
-              'Mode Orang Tua',
+              'Mode Guru',
               style: TextStyle(
                 color: const Color(0xFF5D3A1A),
                 fontSize: fontSize,

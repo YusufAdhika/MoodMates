@@ -10,7 +10,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Minimal test that verifies the HomeScreen renders without crashing.
 void main() {
-  testWidgets('HomeScreen renders empty rebuild placeholder', (WidgetTester tester) async {
+  testWidgets('HomeScreen renders current menu and Mode Guru',
+      (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({});
 
     final storageService = StorageService();
@@ -36,10 +37,9 @@ void main() {
       ),
     );
 
-    expect(find.text('Menu Sedang Disiapkan Ulang'), findsOneWidget);
-    expect(
-      find.text('Semua fitur game lama sudah dihapus dari menu utama. Nanti fitur baru bisa ditambahkan kembali dari sini.'),
-      findsOneWidget,
-    );
+    expect(find.text('Raccoo Feel Cards'), findsOneWidget);
+    expect(find.text('Raccoo Mirror'), findsOneWidget);
+    expect(find.text('Raccoo Think'), findsOneWidget);
+    expect(find.text('Mode Guru'), findsOneWidget);
   });
 }

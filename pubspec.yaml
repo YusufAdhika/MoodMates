@@ -1,5 +1,5 @@
 name: moodmates
-description: "Moodmates - Game Edukasi SEL untuk Anak TK (Usia 4-6 Tahun)"
+description: "EduSel with Raccoo - Game Edukasi SEL untuk Anak TK (Usia 4-6 Tahun)"
 publish_to: 'none'
 
 version: 1.0.0+1
@@ -49,7 +49,7 @@ dependencies:
   # PIN hashing
   crypto: ^3.0.3
 
-  # Fonts: Baloo 2 (display/children) + DM Sans (body/parent UI)
+  # Fonts: Baloo 2 (display/children) + DM Sans (body/teacher UI)
   google_fonts: ^6.2.1
 
 dev_dependencies:

@@ -9,7 +9,7 @@ import '../models/game_progress.dart';
 /// Keys stored in shared_preferences:
 ///   _kProfiles         → JSON-encoded List<GameProgress>  (all child profiles)
 ///   _kActiveProfileId  → String ID of the currently active profile
-///   _kPin              → SHA-256 hex of the parent PIN
+///   _kPin              → SHA-256 hex of the teacher PIN
 ///   _kSchemaVer        → int, incremented on breaking data-format changes
 ///
 /// Legacy key (schema v1, migrated on first run):

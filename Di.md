@@ -1,7 +1,7 @@
-# Dokumentasi Lengkap Proyek: Moodmates
+# Dokumentasi Lengkap Proyek: EduSel with Raccoo
 
 ## 1. Pendahuluan
-**Moodmates** adalah platform edukasi interaktif berbasis mobile yang dirancang khusus untuk anak usia dini (4-6 tahun). Aplikasi ini bertujuan membangun literasi emosi dan kecerdasan sosial melalui metode bermain berbasis *Social Emotional Learning* (SEL).
+**EduSel with Raccoo** adalah nama publik dari proyek internal **MoodMates**. Aplikasi ini adalah platform edukasi interaktif berbasis mobile yang dirancang khusus untuk anak usia dini (4-6 tahun). Aplikasi ini bertujuan membangun literasi emosi dan kecerdasan sosial melalui metode bermain berbasis *Social Emotional Learning* (SEL).
 
 ---
 
@@ -34,7 +34,7 @@ graph TD
         Home --> ModulEmosi[Modul: Kenali Emosi]
         Home --> ModulCermin[Modul: Cermin Ekspresi]
         Home --> ModulSosial[Modul: Situasi Sosial]
-        Home --> ParentGate[Area Orang Tua]
+        Home --> TeacherGate[Area Guru]
     end
 
     subgraph Logika_Permainan [Game Loop]
@@ -58,10 +58,10 @@ graph TD
         PersistData --> Home
     end
 
-    subgraph Keamanan [Parental Control]
-        ParentGate --> PinInput[Input PIN 4 Digit]
+    subgraph Keamanan [Kontrol Guru]
+        TeacherGate --> PinInput[Input PIN 4 Digit]
         PinInput --> VerifyPin{PIN Benar?}
-        VerifyPin -- Ya --> ParentDash[Dashboard Analitik]
+        VerifyPin -- Ya --> TeacherDash[Dashboard Analitik]
         VerifyPin -- Tidak --> PinInput
     end
 
@@ -108,4 +108,4 @@ sequenceDiagram
 *   **StorageService:** Menggunakan `shared_preferences` untuk persistensi data ringan secara offline-first.
 
 ---
-*Dokumentasi Moodmates v1.1.0*
+*Dokumentasi EduSel with Raccoo v1.1.0*

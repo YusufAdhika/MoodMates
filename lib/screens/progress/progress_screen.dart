@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import '../../models/game_progress.dart';
 import '../../providers/progress_provider.dart';
 
-/// Progress screen — shown from the Parent Dashboard.
+/// Progress screen shown from the teacher dashboard.
 ///
 /// Displays per-game session counts, correct/incorrect counts, and accuracy.
 /// Data is read from ProgressProvider (local shared_preferences).
@@ -53,7 +53,7 @@ class ProgressScreen extends StatelessWidget {
                 style: TextStyle(color: Colors.brown, fontSize: 14),
               ),
             ),
-          ...GameProgress.allGameIds.map(
+          ...GameProgress.activeGameIds.map(
             (id) => _GameStatCard(gameId: id, progress: progress),
           ),
         ],
@@ -130,7 +130,7 @@ class _GameStatCard extends StatelessWidget {
 
   String _gameName(String id) {
     switch (id) {
-      case GameProgress.gameEmotionRecognition:
+      case GameProgress.gameFeelCards:
         return 'Raccoo Feel Cards';
       case GameProgress.gameExpressionMirroring:
         return 'Tiru Ekspresi';
@@ -143,7 +143,7 @@ class _GameStatCard extends StatelessWidget {
 
   IconData _gameIcon(String id) {
     switch (id) {
-      case GameProgress.gameEmotionRecognition:
+      case GameProgress.gameFeelCards:
         return Icons.face;
       case GameProgress.gameExpressionMirroring:
         return Icons.camera_front;
@@ -156,7 +156,7 @@ class _GameStatCard extends StatelessWidget {
 
   Color _gameColor(String id) {
     switch (id) {
-      case GameProgress.gameEmotionRecognition:
+      case GameProgress.gameFeelCards:
         return Colors.orange;
       case GameProgress.gameExpressionMirroring:
         return Colors.blue;

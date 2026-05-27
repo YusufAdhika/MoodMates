@@ -47,7 +47,6 @@ class _MirrorTarget {
   /// Feedback sementara saat anak sedang mencoba (ML Kit mode).
   final String feedbackTrying;
 
-
   /// Ikon fallback saat video belum siap.
   final IconData icon;
 
@@ -185,7 +184,9 @@ class _ExpressionMirroringScreenState extends State<ExpressionMirroringScreen>
   bool _faceDetected = false;
   FaceDetectionResult? _lastResult;
   bool _selfReportVisible = false;
+  bool _isSkipping = false;
   String _feedbackText = '';
+  int _skippedRounds = 0;
 
   // Require this many consecutive matching frames (~600 ms at 5 fps) before
   // accepting the expression — prevents a single accidental frame from passing.
@@ -276,7 +277,10 @@ class _ExpressionMirroringScreenState extends State<ExpressionMirroringScreen>
     _pulseController.dispose();
     _matchController.dispose();
     _raccooController.dispose();
-    SystemChrome.setPreferredOrientations(DeviceOrientation.values);
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+    ]);
     super.dispose();
   }
 
@@ -385,7 +389,9 @@ class _ExpressionMirroringScreenState extends State<ExpressionMirroringScreen>
 
   /// Dipanggil saat ekspresi cocok (otomatis atau self-report).
   Future<void> _onExpressionMatched() async {
-    if (_phase == _Phase.matched || _phase == _Phase.done) return;
+    if (_isSkipping || _phase == _Phase.matched || _phase == _Phase.done) {
+      return;
+    }
     _faceService.stopProcessing();
     _selfReportTimer?.cancel();
 
@@ -424,10 +430,58 @@ class _ExpressionMirroringScreenState extends State<ExpressionMirroringScreen>
     _startRound();
   }
 
+  Future<void> _skipCurrentEmotion() async {
+    if (_isSkipping ||
+        (_phase != _Phase.detecting && _phase != _Phase.noCamera)) {
+      return;
+    }
+
+    _audio.play(AudioAsset.normalClick);
+    _faceService.stopProcessing();
+    _selfReportTimer?.cancel();
+    _noFaceHintTimer?.cancel();
+
+    setState(() {
+      _isSkipping = true;
+      _feedbackText = '';
+      _consecutiveMatchCount = 0;
+    });
+
+    await context.read<ProgressProvider>().recordSession(
+          gameId: GameProgress.gameExpressionMirroring,
+          wasCorrect: false,
+        );
+
+    if (!mounted) return;
+
+    if (_roundIndex >= _targets.length - 1) {
+      setState(() {
+        _skippedRounds++;
+        _isSkipping = false;
+        _phase = _Phase.done;
+      });
+      _matchController.forward(from: 0);
+      return;
+    }
+
+    setState(() {
+      _skippedRounds++;
+      _roundIndex++;
+      _isSkipping = false;
+      _phase = _cameraController != null ? _Phase.detecting : _Phase.noCamera;
+    });
+
+    if (_cameraController != null) {
+      _faceService.startProcessing(_cameraController!);
+    }
+
+    _startRound();
+  }
+
   // ── Face Detection ───────────────────────────────────────────────────────
 
   void _onDetectionResult(FaceDetectionResult result) {
-    if (!mounted || _phase != _Phase.detecting) return;
+    if (!mounted || _isSkipping || _phase != _Phase.detecting) return;
 
     setState(() {
       _faceDetected = result.faceFound;
@@ -586,7 +640,8 @@ class _ExpressionMirroringScreenState extends State<ExpressionMirroringScreen>
                 color: _zoneColor.withValues(alpha: 0.15),
                 shape: BoxShape.circle,
               ),
-              child: Icon(Icons.camera_front_rounded, size: iconSize, color: _zoneColor),
+              child: Icon(Icons.camera_front_rounded,
+                  size: iconSize, color: _zoneColor),
             ),
           ),
           const SizedBox(height: 24),
@@ -759,6 +814,12 @@ class _ExpressionMirroringScreenState extends State<ExpressionMirroringScreen>
     final isTablet = size.shortestSide >= 600;
     final contentW = isTablet ? 520.0 : size.width;
     final videoSize = isTablet ? 220.0 : 180.0;
+    final completedRounds = _targets.length - _skippedRounds;
+    final doneTitle =
+        _skippedRounds == 0 ? 'Kamu Juara! 🏆' : 'Selesai Mencoba!';
+    final summaryText = _skippedRounds == 0
+        ? 'Kamu sudah berhasil meniru\n semua ${_targets.length} ekspresi Raccoo!'
+        : 'Kamu sudah mencoba $completedRounds ekspresi\n dan melewati $_skippedRounds ekspresi.';
 
     return Align(
       alignment: Alignment.topCenter,
@@ -785,7 +846,7 @@ class _ExpressionMirroringScreenState extends State<ExpressionMirroringScreen>
               ),
               const SizedBox(height: 20),
               Text(
-                'Kamu Juara! 🏆',
+                doneTitle,
                 style: GoogleFonts.baloo2(
                   fontSize: isTablet ? 44.0 : 36.0,
                   fontWeight: FontWeight.w800,
@@ -795,7 +856,7 @@ class _ExpressionMirroringScreenState extends State<ExpressionMirroringScreen>
               ),
               const SizedBox(height: 8),
               Text(
-                'Kamu sudah berhasil meniru\n semua ${_targets.length} ekspresi Raccoo!',
+                summaryText,
                 textAlign: TextAlign.center,
                 style: GoogleFonts.baloo2(
                   fontSize: isTablet ? 22.0 : 18.0,
@@ -851,7 +912,8 @@ class _ExpressionMirroringScreenState extends State<ExpressionMirroringScreen>
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(t.icon, size: isTablet ? 22.0 : 18.0, color: _zoneColor),
+                        Icon(t.icon,
+                            size: isTablet ? 22.0 : 18.0, color: _zoneColor),
                         const SizedBox(width: 6),
                         Text(
                           t.emotion.labelId,
@@ -1121,62 +1183,72 @@ class _ExpressionMirroringScreenState extends State<ExpressionMirroringScreen>
 
           const SizedBox(height: 12),
 
-          // Self-report button — muncul setelah _selfReportDelay
-          // untuk emosi yang tidak bisa dideteksi ML Kit
-          AnimatedSwitcher(
-            duration: const Duration(milliseconds: 300),
-            child: _selfReportVisible && !_currentTarget.mlKitDetectable
-                ? _MirrorButton(
-                    key: const ValueKey('selfReport'),
-                    label: 'Sudah Coba! 👍',
-                    color: _successGreen,
-                    onTap: () {
-                      _audio.play(AudioAsset.normalClick);
-                      setState(
-                          () => _feedbackText = _currentTarget.feedbackMatch);
-                      _onExpressionMatched();
-                    },
-                  )
-                : _currentTarget.mlKitDetectable
-                    ? Container(
-                        key: const ValueKey('hint_ml'),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 8,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.65),
-                          borderRadius: BorderRadius.circular(999),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(
-                              Icons.camera_front_rounded,
-                              size: 18,
-                              color: Colors.white,
-                            ),
-                            const SizedBox(width: 8),
-                            Text(
-                              'Kamera mendeteksi ekspresimu otomatis!',
-                              style: GoogleFonts.dmSans(
-                                fontSize: isTablet ? 18.0 : 16.0,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.white,
-                              ),
-                            ),
-                          ],
-                        ),
+          Column(
+            children: [
+              // Self-report button — muncul setelah _selfReportDelay
+              // untuk emosi yang tidak bisa dideteksi ML Kit
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 300),
+                child: _selfReportVisible && !_currentTarget.mlKitDetectable
+                    ? _MirrorButton(
+                        key: const ValueKey('selfReport'),
+                        label: 'Sudah Coba! 👍',
+                        color: _successGreen,
+                        onTap: () {
+                          _audio.play(AudioAsset.normalClick);
+                          setState(() =>
+                              _feedbackText = _currentTarget.feedbackMatch);
+                          _onExpressionMatched();
+                        },
                       )
-                    : Text(
-                        key: const ValueKey('hint_wait'),
-                        'Coba tirukan dulu, tombol akan muncul sebentar lagi...',
-                        textAlign: TextAlign.center,
-                        style: GoogleFonts.dmSans(
-                          fontSize: isTablet ? 14.0 : 12.0,
-                          color: _textMuted,
-                        ),
-                      ),
+                    : _currentTarget.mlKitDetectable
+                        ? Container(
+                            key: const ValueKey('hint_ml'),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 8,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.black.withValues(alpha: 0.65),
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(
+                                  Icons.camera_front_rounded,
+                                  size: 18,
+                                  color: Colors.white,
+                                ),
+                                const SizedBox(width: 8),
+                                Text(
+                                  'Kamera mendeteksi ekspresimu otomatis!',
+                                  style: GoogleFonts.dmSans(
+                                    fontSize: isTablet ? 18.0 : 16.0,
+                                    fontWeight: FontWeight.w600,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )
+                        : Text(
+                            key: const ValueKey('hint_wait'),
+                            'Coba tirukan dulu, tombol akan muncul sebentar lagi...',
+                            textAlign: TextAlign.center,
+                            style: GoogleFonts.dmSans(
+                              fontSize: isTablet ? 14.0 : 12.0,
+                              color: _textMuted,
+                            ),
+                          ),
+              ),
+              const SizedBox(height: 10),
+              _MirrorSecondaryButton(
+                label: _isSkipping ? 'Melewati...' : 'Lewati emosi ini',
+                icon: Icons.skip_next_rounded,
+                onTap: _isSkipping ? null : _skipCurrentEmotion,
+              ),
+            ],
           ),
         ],
       ),
@@ -1228,30 +1300,40 @@ class _ExpressionMirroringScreenState extends State<ExpressionMirroringScreen>
 
           const SizedBox(height: 16),
 
-          // Self-report button
-          AnimatedSwitcher(
-            duration: const Duration(milliseconds: 300),
-            child: _selfReportVisible
-                ? _MirrorButton(
-                    key: const ValueKey('selfReport_fb'),
-                    label: 'Sudah Mencoba! 👍',
-                    color: _successGreen,
-                    onTap: () {
-                      _audio.play(AudioAsset.normalClick);
-                      setState(
-                          () => _feedbackText = _currentTarget.feedbackMatch);
-                      _onExpressionMatched();
-                    },
-                  )
-                : Text(
-                    key: const ValueKey('hint_fb'),
-                    'Ikuti panduan di atas, tombol akan muncul sebentar lagi...',
-                    textAlign: TextAlign.center,
-                    style: GoogleFonts.dmSans(
-                      fontSize: isTablet ? 14.0 : 12.0,
-                      color: _textMuted,
-                    ),
-                  ),
+          Column(
+            children: [
+              // Self-report button
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 300),
+                child: _selfReportVisible
+                    ? _MirrorButton(
+                        key: const ValueKey('selfReport_fb'),
+                        label: 'Sudah Mencoba! 👍',
+                        color: _successGreen,
+                        onTap: () {
+                          _audio.play(AudioAsset.normalClick);
+                          setState(() =>
+                              _feedbackText = _currentTarget.feedbackMatch);
+                          _onExpressionMatched();
+                        },
+                      )
+                    : Text(
+                        key: const ValueKey('hint_fb'),
+                        'Ikuti panduan di atas, tombol akan muncul sebentar lagi...',
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.dmSans(
+                          fontSize: isTablet ? 14.0 : 12.0,
+                          color: _textMuted,
+                        ),
+                      ),
+              ),
+              const SizedBox(height: 10),
+              _MirrorSecondaryButton(
+                label: _isSkipping ? 'Melewati...' : 'Lewati emosi ini',
+                icon: Icons.skip_next_rounded,
+                onTap: _isSkipping ? null : _skipCurrentEmotion,
+              ),
+            ],
           ),
         ],
       ),
@@ -1527,7 +1609,8 @@ class _FaceBoxPainter extends CustomPainter {
     )..layout();
 
     final labelX = scaledRect.left;
-    final labelY = (scaledRect.top - textPainter.height - 6).clamp(0.0, size.height);
+    final labelY =
+        (scaledRect.top - textPainter.height - 6).clamp(0.0, size.height);
     final pillRect = Rect.fromLTWH(
       labelX - 4,
       labelY - 2,
@@ -1543,7 +1626,9 @@ class _FaceBoxPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_FaceBoxPainter old) =>
-      old.faceBox != faceBox || old.emotion != emotion || old.mirrorX != mirrorX;
+      old.faceBox != faceBox ||
+      old.emotion != emotion ||
+      old.mirrorX != mirrorX;
 }
 
 /// Banner "Tampakkan wajahmu!" saat tidak ada wajah di frame.
@@ -1734,7 +1819,6 @@ class _MirrorSimulationState extends State<_MirrorSimulation>
                   ),
                 ),
 
-
                 // Oval guide
                 Center(
                   child: CustomPaint(
@@ -1835,6 +1919,60 @@ class _MirrorButton extends StatelessWidget {
   }
 }
 
+/// Tombol aksi sekunder untuk melewati ronde tanpa memberi skor benar.
+class _MirrorSecondaryButton extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  final VoidCallback? onTap;
+
+  const _MirrorSecondaryButton({
+    required this.label,
+    required this.icon,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final disabled = onTap == null;
+
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedOpacity(
+        duration: const Duration(milliseconds: 180),
+        opacity: disabled ? 0.65 : 1,
+        child: Container(
+          width: double.infinity,
+          height: 48,
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.92),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: _zoneColor.withValues(alpha: 0.45),
+              width: 1.5,
+            ),
+          ),
+          alignment: Alignment.center,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 22, color: _zoneColor),
+              const SizedBox(width: 8),
+              Text(
+                label,
+                style: GoogleFonts.baloo2(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                  color: _zoneColor,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Circular video player with icon fallback.
 /// Manages its own [VideoPlayerController] lifecycle.
 class _VideoCircle extends StatefulWidget {
@@ -1879,10 +2017,8 @@ class _VideoCircleState extends State<_VideoCircle> {
   Future<void> _initVideo() async {
     final path = widget.videoPath;
     if (path == null) return;
-    final controller = VideoPlayerController.asset(
-        path,
-        videoPlayerOptions: VideoPlayerOptions(mixWithOthers: true)
-    );
+    final controller = VideoPlayerController.asset(path,
+        videoPlayerOptions: VideoPlayerOptions(mixWithOthers: true));
 
     if (mounted) setState(() => _controller = controller);
     try {

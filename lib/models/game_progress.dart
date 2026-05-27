@@ -8,16 +8,21 @@ class GameProgress {
   final Map<String, int> correctCounts; // gameId → total correct answers
   final Map<String, DateTime?> lastPlayed; // gameId → last session timestamp
 
+  /// Legacy prototype game ID. Kept so older saved data can still be decoded.
   static const String gameEmotionRecognition = 'emotion_recognition';
   static const String gameExpressionMirroring = 'expression_mirroring';
   static const String gameSocialSituations = 'social_situations';
   static const String gameFeelCards = 'feel_cards';
 
-  static const List<String> allGameIds = [
-    gameEmotionRecognition,
+  static const List<String> activeGameIds = [
+    gameFeelCards,
     gameExpressionMirroring,
     gameSocialSituations,
-    gameFeelCards,
+  ];
+
+  static const List<String> allGameIds = [
+    ...activeGameIds,
+    gameEmotionRecognition,
   ];
 
   const GameProgress({
@@ -33,9 +38,9 @@ class GameProgress {
     return GameProgress(
       id: profileId,
       childName: childName,
-      playCounts: {for (final gId in allGameIds) gId: 0},
-      correctCounts: {for (final gId in allGameIds) gId: 0},
-      lastPlayed: {for (final gId in allGameIds) gId: null},
+      playCounts: {for (final gId in activeGameIds) gId: 0},
+      correctCounts: {for (final gId in activeGameIds) gId: 0},
+      lastPlayed: {for (final gId in activeGameIds) gId: null},
     );
   }
 
@@ -55,15 +60,21 @@ class GameProgress {
   }
 
   int get totalStars {
-    return allGameIds.fold(0, (total, gameId) => total + starsFor(gameId));
+    return activeGameIds.fold(0, (total, gameId) => total + starsFor(gameId));
   }
 
   int get totalSessions {
-    return playCounts.values.fold(0, (total, count) => total + count);
+    return activeGameIds.fold(
+      0,
+      (total, gameId) => total + (playCounts[gameId] ?? 0),
+    );
   }
 
   int get totalCorrect {
-    return correctCounts.values.fold(0, (total, count) => total + count);
+    return activeGameIds.fold(
+      0,
+      (total, gameId) => total + (correctCounts[gameId] ?? 0),
+    );
   }
 
   GameProgress copyWithSession({

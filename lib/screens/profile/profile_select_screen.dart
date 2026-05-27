@@ -17,7 +17,7 @@ const _mutedText   = Color(0xFF557A65);
 /// or when no active profile is set.
 ///
 /// From here: pick an existing profile to play, or register a new child.
-/// Delete requires parent PIN — handled inline via bottom sheet.
+/// Delete requires teacher PIN — handled inline via bottom sheet.
 class ProfileSelectScreen extends StatelessWidget {
   const ProfileSelectScreen({super.key});
 
@@ -518,7 +518,7 @@ class _DeleteProfileSheetState extends State<_DeleteProfileSheet> {
           ),
           const SizedBox(height: 6),
           Text(
-            'Semua data progress akan hilang permanen.\nMasukkan PIN orang tua untuk konfirmasi.',
+            'Semua data progress akan hilang permanen.\nMasukkan PIN guru untuk konfirmasi.',
             style: GoogleFonts.dmSans(
                 fontSize: 14, color: _mutedText, height: 1.4),
             textAlign: TextAlign.center,

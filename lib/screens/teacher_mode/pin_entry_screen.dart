@@ -10,7 +10,7 @@ const _bg          = Color(0xFFEDFFF3);
 const _textColor   = Color(0xFF1A3A2A);
 const _mutedText   = Color(0xFF557A65);
 
-/// PIN entry screen guarding access to the Parent Dashboard.
+/// PIN entry screen guarding access to the teacher dashboard.
 ///
 /// If no PIN is set yet, the first entry sets the PIN.
 /// 5-tap easter egg on the title resets a forgotten PIN.
@@ -67,7 +67,7 @@ class _PinEntryScreenState extends State<PinEntryScreen> {
       } else {
         if (_enteredPin == _confirmPin) {
           await storage.setPin(_enteredPin);
-          if (mounted) context.go('/parent-dashboard');
+          if (mounted) context.go('/teacher-dashboard');
         } else {
           setState(() {
             _enteredPin = '';
@@ -79,7 +79,7 @@ class _PinEntryScreenState extends State<PinEntryScreen> {
       }
     } else {
       if (storage.validatePin(_enteredPin)) {
-        if (mounted) context.go('/parent-dashboard');
+        if (mounted) context.go('/teacher-dashboard');
       } else {
         setState(() {
           _enteredPin = '';
@@ -137,12 +137,12 @@ class _PinEntryScreenState extends State<PinEntryScreen> {
     String prompt;
     String subtitle;
     if (_isSettingPin) {
-      prompt = _isConfirming ? 'Konfirmasi PIN baru' : 'Buat PIN orang tua';
+      prompt = _isConfirming ? 'Konfirmasi PIN baru' : 'Buat PIN guru';
       subtitle = _isConfirming
           ? 'Masukkan lagi 4 angka yang sama.'
-          : 'Pakai 4 angka yang mudah diingat orang tua.';
+          : 'Pakai 4 angka yang mudah diingat guru.';
     } else {
-      prompt = 'Masukkan PIN orang tua';
+      prompt = 'Masukkan PIN guru';
       subtitle = 'PIN ini membuka dashboard dan data perkembangan anak.';
     }
 

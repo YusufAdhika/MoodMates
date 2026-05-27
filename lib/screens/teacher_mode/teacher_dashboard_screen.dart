@@ -11,7 +11,7 @@ const _bg          = Color(0xFFEDFFF3);
 const _textColor   = Color(0xFF1A3A2A);
 const _mutedText   = Color(0xFF557A65);
 
-/// Parent Dashboard — PIN-protected adult controls.
+/// Teacher dashboard — PIN-protected adult controls.
 ///
 /// Features:
 ///   • View child progress (links to ProgressScreen)
@@ -19,8 +19,8 @@ const _mutedText   = Color(0xFF557A65);
 ///   • Export session data as CSV (thesis data collection)
 ///   • Reset all progress
 ///   • Tip sheet: how to guide children through each game
-class ParentDashboardScreen extends StatelessWidget {
-  const ParentDashboardScreen({super.key});
+class TeacherDashboardScreen extends StatelessWidget {
+  const TeacherDashboardScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +32,7 @@ class ParentDashboardScreen extends StatelessWidget {
         backgroundColor: _brandGreen,
         foregroundColor: Colors.white,
         title: const Text(
-          'Dashboard Orang Tua',
+          'Dashboard Guru',
           style: TextStyle(fontWeight: FontWeight.w700),
         ),
         leading: IconButton(
@@ -84,7 +84,7 @@ class ParentDashboardScreen extends StatelessWidget {
                 style: TextStyle(color: _textColor),
               ),
               subtitle: const Text(
-                'Hapus profil perlu PIN orang tua.',
+                'Hapus profil perlu PIN guru.',
                 style: TextStyle(color: _mutedText),
               ),
               trailing: const Icon(Icons.arrow_forward_ios,

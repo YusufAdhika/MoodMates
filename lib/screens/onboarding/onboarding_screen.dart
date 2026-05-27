@@ -45,7 +45,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       return;
     }
     if (pin.length != 4 || int.tryParse(pin) == null) {
-      setState(() => _errorMessage = 'PIN orang tua harus 4 angka.');
+      setState(() => _errorMessage = 'PIN guru harus 4 angka.');
       return;
     }
     if (pin != confirmPin) {
@@ -87,13 +87,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(
-                  'Moodmates',
-                  style: GoogleFonts.baloo2(
-                    fontSize: 36,
-                    fontWeight: FontWeight.w800,
-                    color: textColor,
-                    height: 1.05,
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    'EduSel with Raccoo',
+                    style: GoogleFonts.baloo2(
+                      fontSize: 36,
+                      fontWeight: FontWeight.w800,
+                      color: textColor,
+                      height: 1.05,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 14),
@@ -132,7 +135,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Orang tua siapkan PIN dulu, lalu anak bisa langsung bermain.',
+                  'Guru siapkan PIN dulu, lalu anak bisa langsung bermain.',
                   style: GoogleFonts.dmSans(
                     fontSize: 15,
                     color: mutedText,
@@ -170,9 +173,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 _SetupPanel(
                   icon: Icons.lock_outline_rounded,
                   iconColor: mutedText,
-                  title: 'Untuk Orang Tua',
+                  title: 'Untuk Guru',
                   subtitle:
-                      'PIN ini dipakai untuk membuka dashboard orang tua.',
+                      'PIN ini dipakai untuk membuka dashboard guru.',
                   child: Column(
                     children: [
                       TextField(
@@ -185,7 +188,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           FilteringTextInputFormatter.digitsOnly,
                         ],
                         decoration: InputDecoration(
-                          hintText: 'PIN orang tua (4 angka)',
+                          hintText: 'PIN guru (4 angka)',
                           hintStyle: GoogleFonts.dmSans(
                             color: Colors.brown.shade200,
                           ),
@@ -213,7 +216,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           FilteringTextInputFormatter.digitsOnly,
                         ],
                         decoration: InputDecoration(
-                          hintText: 'Ulangi PIN orang tua',
+                          hintText: 'Ulangi PIN guru',
                           hintStyle: GoogleFonts.dmSans(
                             color: Colors.brown.shade200,
                           ),
@@ -270,7 +273,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          'Setup ini cuma sekali. Orang tua bisa masuk lewat Mode Orang Tua dengan PIN tadi.',
+                          'Setup ini cuma sekali. Guru bisa masuk lewat Mode Guru dengan PIN tadi.',
                           style: GoogleFonts.dmSans(
                             color: mutedText,
                             fontSize: 13,
